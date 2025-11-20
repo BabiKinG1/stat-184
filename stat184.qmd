@@ -1,0 +1,123 @@
+---
+title: "stat184"
+author: "Xiang Lin"
+format:
+  pdf:
+    geometry: "margin=1in"
+    toc: false
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+# Box Problem
+
+```{r}
+#| label: fig-box
+#| fig-cap: "Volume curve."
+#| fig-cap-location: top
+#| fig-alt: "Curve of volume over x."
+
+library(ggplot2)
+
+length_in <- 48
+width_in  <- 36
+
+volume <- function(x) {
+  (length_in - 2*x) * (width_in - 2*x) * x
+}
+
+ggplot(data.frame(x=c(0,18)), aes(x=x)) +
+  stat_function(fun=volume) +
+  labs(x="x", y="Volume")
+```
+
+# Baby Names
+
+```{r}
+#| label: fig-baby
+#| fig-cap: "Simple baby name trend."
+#| fig-cap-location: top
+#| fig-alt: "Line plot of three simple example names."
+
+library(ggplot2)
+
+year <- 2000:2005
+n <- c(50,55,60,62,58,54, 30,28,25,24,22,20, 10,12,15,18,20,22)
+name <- rep(c("A","B","C"), each = 6)
+
+df <- data.frame(year,n,name)
+
+ggplot(df, aes(x=year, y=n, color=name)) +
+  geom_line() +
+  labs(x="Year", y="Count")
+```
+
+# Armed Forces Table
+
+```{r}
+#| label: tbl-armed
+#| tbl-cap: "Simple frequency table."
+#| tbl-cap-location: top
+
+af <- data.frame(
+  sex = c("Male","Male","Female","Female","Male"),
+  rank = c("E1","E2","E1","E3","E2")
+)
+
+table(af$sex, af$rank)
+```
+
+# Code Appendix
+
+## Armed Forces
+
+```{r}
+#| echo: true
+#| eval: false
+
+af <- data.frame(
+  sex = c("Male","Male","Female","Female","Male"),
+  rank = c("E1","E2","E1","E3","E2")
+)
+
+table(af$sex, af$rank)
+```
+
+## Baby Names
+
+```{r}
+#| echo: true
+#| eval: false
+
+library(ggplot2)
+
+year <- 2000:2005
+n <- c(50,55,60,62,58,54, 30,28,25,24,22,20, 10,12,15,18,20,22)
+name <- rep(c("A","B","C"), each = 6)
+
+df <- data.frame(year,n,name)
+
+ggplot(df, aes(x=year, y=n, color=name)) +
+  geom_line() +
+  labs(x="Year", y="Count")
+```
+
+## Box Problem
+
+```{r}
+#| echo: true
+#| eval: false
+
+length_in <- 48
+width_in  <- 36
+
+volume <- function(x) {
+  (length_in - 2*x) * (width_in - 2*x) * x
+}
+
+ggplot(data.frame(x=c(0,18)), aes(x=x)) +
+  stat_function(fun=volume) +
+  labs(x="x", y="Volume")
+```
